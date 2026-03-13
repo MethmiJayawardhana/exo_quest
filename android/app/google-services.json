@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "422372960754",
+    "project_id": "exoquest-c8be5",
+    "storage_bucket": "exoquest-c8be5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:422372960754:android:da46ac255b8d639cc1e36b",
+        "android_client_info": {
+          "package_name": "com.example.exo_quest"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "422372960754-7j5th2ntl3jugufjohf3gkq62uesrtg4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.exo_quest",
+            "certificate_hash": "782e2bda39ec3685efdbbd9fac117ce3a5a25f15"
+          }
+        },
+        {
+          "client_id": "422372960754-ip1kiiolo214djgh4k6c570hvn7smhts.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCfjXK1k75NezaaUmFPDbkaO1Cp8fm1aaE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "422372960754-ip1kiiolo214djgh4k6c570hvn7smhts.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "422372960754-ms1nb9ajkh4v00bfbq77ck6nukf750it.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.exoQuest"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

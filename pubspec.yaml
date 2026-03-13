@@ -1,0 +1,39 @@
+name: exo_quest
+description: "A new Flutter project."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.2.0 # Updated to be compatible with latest Firebase/Google SDKs
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Firebase & Google Authentication 
+  firebase_core: ^4.4.0
+  firebase_auth: ^6.1.4
+  cloud_firestore: ^6.1.2
+  google_sign_in: ^5.4.4
+  cupertino_icons: ^1.0.8
+  http: ^1.6.0
+  shared_preferences: ^2.2.2
+  
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  test: ^1.26.2
+  mockito: ^5.4.4
+  build_runner: ^2.4.8
+
+# All Flutter-specific settings must be under this SINGLE block
+flutter:
+  uses-material-design: true
+
+  # Assets section: Exactly 2 spaces indentation
+  assets:
+    # Asset paths: Exactly 4 spaces indentation
+    - assets/logo.png
+    - assets/google_logo.png
+    - assets/background.png
+    - assets/logo1.png
