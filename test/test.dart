@@ -415,9 +415,6 @@ void main() {
       expect(mgr.favorites, isEmpty);
     });
 
-    // TC-FAV-006: reset clears state and notifies listeners
-    // FIX: listener callback is stored in a variable so the same reference
-    // is passed to removeListener.
     test('TC-FAV-006: reset clears cache and notifies listeners', () async {
       await mgr.addFavorite(planet1);
 
@@ -625,8 +622,7 @@ void main() {
       expect(result.length, 13);
       expect(result, endsWith('...'));
     });
-    // FIX: maxLen=0 means any non-empty string length (1) > 0, so truncated
-    // to substring(0,0) = '' plus '...' = '...'
+
     test('TC-CARD-007: maxLen=0 produces only ellipsis',
         () => expect(getTruncatedName('X', 0), '...'));
   });
@@ -811,8 +807,6 @@ void main() {
       expect(find.text('About the ExoQuest'), findsOneWidget);
     });
 
-    // FIX: scrollUntilVisible needs a unique finder; 'Flutter' may appear
-    // multiple times so we scroll until any match is visible.
     testWidgets('TC-ABOUT-003: tech stack mentions Flutter', (tester) async {
       await tester.pumpWidget(appShell(const AboutPage()));
 
