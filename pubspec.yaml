@@ -4,12 +4,12 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.2.0 # Updated to be compatible with latest Firebase/Google SDKs
+  sdk: ^3.2.0
 
 dependencies:
   flutter:
     sdk: flutter
-  # Firebase & Google Authentication 
+  # Firebase & Google Authentication
   firebase_core: ^4.4.0
   firebase_auth: ^6.1.4
   cloud_firestore: ^6.1.2
@@ -17,7 +17,9 @@ dependencies:
   cupertino_icons: ^1.0.8
   http: ^1.6.0
   shared_preferences: ^2.2.2
-  
+  # ── NEW: keep native splash alive until we call .remove() ──
+  flutter_native_splash: ^2.4.4
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -25,14 +27,51 @@ dev_dependencies:
   test: ^1.26.2
   mockito: ^5.4.4
   build_runner: ^2.4.8
+  # ── NEW: generates launcher icons ──
+  flutter_launcher_icons: ^0.14.1
+  # flutter_native_splash is also used at build time via dart run
+  # (already listed under dependencies above — no duplicate needed)
 
-# All Flutter-specific settings must be under this SINGLE block
+# ──────────────────────────────────────────────────────────────────────────────
+# LAUNCHER ICON CONFIG
+# Reads assets/logo1.png and writes icon files into:
+#   android/app/src/main/res/mipmap-*/
+#   ios/Runner/Assets.xcassets/AppIcon.appiconset/
+# Run:  dart run flutter_launcher_icons
+# ──────────────────────────────────────────────────────────────────────────────
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/logo1.png"          # Your existing 1024×1024 planet logo
+  adaptive_icon_background: "#FFFFFF"     # White background for Android 8+ adaptive icons
+  adaptive_icon_foreground: "assets/logo1.png"
+  remove_alpha_ios: true                  # Required for App Store submission
+
+# ──────────────────────────────────────────────────────────────────────────────
+# NATIVE SPLASH CONFIG
+# Matches your LoadingScreen exactly:
+#   • White background  (#FFFFFF)
+#   • Centred logo1.png
+# Run:  dart run flutter_native_splash:create
+# ──────────────────────────────────────────────────────────────────────────────
+flutter_native_splash:
+  color: "#FFFFFF"                        # Same as LoadingScreen Scaffold background
+  image: assets/logo1.png                 # Same logo shown in LoadingScreen
+  fullscreen: false
+
+  # Android 12+ uses a dedicated block (different splash API)
+  android_12:
+    color: "#FFFFFF"
+    image: assets/logo1.png
+    icon_background_color: "#FFFFFF"
+
+# ──────────────────────────────────────────────────────────────────────────────
+# FLUTTER ASSETS & SETTINGS
+# ──────────────────────────────────────────────────────────────────────────────
 flutter:
   uses-material-design: true
 
-  # Assets section: Exactly 2 spaces indentation
   assets:
-    # Asset paths: Exactly 4 spaces indentation
     - assets/logo.png
     - assets/google_logo.png
     - assets/background.png
